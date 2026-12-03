@@ -17,13 +17,23 @@ main{width:min(900px,calc(100% - 32px));margin:38px auto 56px}.intro{display:fle
 .actions{padding:20px 24px 24px;background:#f8fafb;border-top:1px solid #edf1f4}.action-label{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;font-weight:850;color:#78909f;margin:0 0 11px}.choices{display:flex;flex-wrap:wrap;gap:10px}.choice{min-height:46px;padding:11px 17px;border:1px solid #cbd9e1;background:#fff;color:#24465d;border-radius:10px;font-size:13px;font-weight:800;transition:.15s}.choice:hover{border-color:var(--teal);background:#eef9f7;transform:translateY(-1px)}.choice.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.choice.primary:hover{background:#204761}.choice.positive{border-color:#a9dcd2;background:#eff9f6;color:#176c61}.choice.warning{border-color:#e3d3b2;background:#fffaf0;color:#72541e}
 .footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px}.back{border:1px solid #cbd9e1;background:#fff;color:#37566b;border-radius:9px;padding:10px 15px;font-size:12px;font-weight:800}.back:disabled{opacity:.35;cursor:not-allowed}.hint{font-size:11px;color:#8294a0;text-align:right}
 .done{text-align:center;padding:34px 22px 38px}.done-icon{width:48px;height:48px;border-radius:50%;background:var(--teal-soft);color:#138477;display:grid;place-items:center;font-size:24px;font-weight:900;margin:0 auto 14px}.done h2{margin:0;color:var(--navy);font-size:23px}.done p{margin:8px 0 22px;color:#728696;font-size:13px}.hidden{display:none!important}
-@media(max-width:600px){.topbar{height:68px;padding:0 14px}.mark{width:35px;height:35px}.brand-name{font-size:15px}.reset{padding:9px 10px;font-size:11px}main{margin:24px auto 32px}.intro h1{font-size:22px}.intro{align-items:start;flex-direction:column;gap:8px}.step-chip{align-self:flex-start}.card{border-radius:15px}.card-top{padding:15px 17px}.script-body{min-height:230px;padding:25px 20px}.prompt{font-size:21px}.actions{padding:17px}.choices{display:grid;grid-template-columns:1fr}.choice{width:100%;text-align:left}.footer{position:sticky;bottom:8px;background:rgba(242,246,248,.95);padding:8px 0;backdrop-filter:blur(8px)}.hint{max-width:65%}}
+ .top-actions{display:flex;align-items:center;gap:12px}.state-checker{display:flex;align-items:center;gap:7px;background:#1b3b54;border:1px solid #58758a;border-radius:10px;padding:6px 9px}.state-checker label{font-size:9px;letter-spacing:.8px;font-weight:900;color:#b8cbd6}.state-checker input{width:82px;border:0;border-radius:6px;background:#fff;color:#18344a;padding:7px 8px;font:700 11px Inter,ui-sans-serif,system-ui,sans-serif;text-transform:uppercase;outline:none}.state-checker input::placeholder{color:#8295a2;text-transform:none;font-weight:500}.state-result{font-size:10px;font-weight:800;color:#c7d7df;white-space:nowrap}.state-result.good{color:#73e0c7}.state-result.bad{color:#ffb0a9}
+@media(max-width:700px){.topbar{height:auto;min-height:68px;padding:10px 14px;gap:10px;flex-wrap:wrap}.top-actions{margin-left:auto;flex-wrap:wrap;justify-content:flex-end}.state-checker{gap:5px;padding:5px 7px}.state-checker label{display:none}.state-result{max-width:95px;white-space:normal}.mark{width:35px;height:35px}.brand-name{font-size:15px}.reset{padding:9px 10px;font-size:11px}main{margin:24px auto 32px}.intro h1{font-size:22px}.intro{align-items:start;flex-direction:column;gap:8px}.step-chip{align-self:flex-start}.card{border-radius:15px}.card-top{padding:15px 17px}.script-body{min-height:230px;padding:25px 20px}.prompt{font-size:21px}.actions{padding:17px}.choices{display:grid;grid-template-columns:1fr}.choice{width:100%;text-align:left}.footer{position:sticky;bottom:8px;background:rgba(242,246,248,.95);padding:8px 0;backdrop-filter:blur(8px)}.hint{max-width:65%}}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="brand"><div class="mark">RR</div><div><div class="brand-name">Rapid Relief</div><div class="brand-sub">Guided Interactive Script</div></div></div>
-  <button class="reset" id="resetCall" type="button">↺ Start New Call</button>
+  <div class="top-actions">
+    <div class="state-checker">
+      <label for="stateSelect">SLC STATE CHECK</label>
+      <input id="stateSelect" type="text" inputmode="text" maxlength="2"
+        placeholder="Type state" aria-label="Type two-letter state code"
+        autocomplete="off" spellcheck="false">
+      <span id="stateResult" class="state-result" aria-live="polite">Check eligibility</span>
+    </div>
+    <button class="reset" id="resetCall" type="button">↺ Start New Call</button>
+  </div>
 </header>
 <main>
   <div class="intro">
@@ -66,7 +76,11 @@ main{width:min(900px,calc(100% - 32px));margin:38px auto 56px}.intro{display:fle
     disabilityTransfer:{stage:'Disability Screening',title:'Disability Screening',text:'( Client name) I have great news ! Based on your current situation, you have an excellent case to qualify for disability benefits of up to $4100 per month. I will transfer you over to the case manager so we can get your benefits moving. Please hold while I connect you with a case manager.',next:'disabilityHandoff'},
     disabilityHandoff:{stage:'Disability Screening · Hand Off',title:'Disability Screening',text:'Hi , I have ( client name) on the line and he/she has been prequalified for the SSDI Program. Kindly take it from here.',finish:'Disability hand off'},
     debtIntro:{stage:'Debt / Tax Script',title:'Debt / Tax Script',text:'No worries, there are relief programs available to help lower your monthly expenses.\n\nLet me just confirm:',next:'debtAmount'},
-    debtAmount:{stage:'Debt / Tax Script',title:'Debt / Tax Script',text:'How much debts from tax, credit card and personal loans are you struggling to pay?',actions:[['Qualified debt amount','qualifiedDebt','primary'],['Tax debt','taxDebt']]},
+    slcEnrollment:{stage:'SLC Screening',title:'Student Loan Consolidation',text:'Are you currently enrolled in school?',actions:[['NO — Not currently enrolled; Meets SLC screening','slcPreTransfer','primary'],['YES — Currently enrolled; Not qualified for SLC','debtOptionsOnly','warning']]},
+    debtOptionsOnly:{stage:'Debt / Tax Script',title:'Debt / Tax Script',text:'Continue with the applicable Debt / Tax screening option:',actions:[['Qualified Debt Amount','qualifiedDebt','primary'],['Tax Debt','taxDebt']]},
+    slcPreTransfer:{stage:'SLC Screening',title:'Student Loan Consolidation',text:'Based on what you shared, you meet the initial screening criteria for the Student Loan Consolidation program. I can connect you with a specialist who can review your options and confirm your eligibility. Would it be okay to place you on a brief hold while I transfer you?',actions:[['YES — Transfer to SLC specialist','slcHandoff','primary'],['NO — Continue to regular Debt Screening','debtAmount','warning']]},
+    slcHandoff:{stage:'SLC Screening · Hand Off',title:'Student Loan Consolidation',text:'Hi! I have ( first name ) on the line. The client has at least $10,000 in federal student loan debt and is not currently enrolled in school. Kindly take it from here for the SLC program.',finish:'SLC hand off'},
+    debtAmount:{stage:'Debt / Tax Script',title:'Debt / Tax Script',text:'Do you have at least $10,000 in federal student loan debt?\n\nHow much debt from tax, credit cards, and personal loans are you struggling to pay?',actions:[['Qualified Debt Amount','qualifiedDebt','primary'],['Tax Debt','taxDebt'],['SLC — Federal student loans of at least $10,000','slcEnrollment']]},
     qualifiedDebt:{stage:'Debt / Tax Script',title:'Debt / Tax Script',text:'Ok. The good news is based on your zip code and the information we have on file, you may qualify for debt relief program that can lower your monthly payment or eliminate these debts depending on your eligibility.',next:'debtPreTransfer'},
     taxDebt:{stage:'Debt / Tax Script',title:'Debt / Tax Script',text:'Ok. The good news is based on your zip code and the information you ave on file, you may be eligible for possible tax deductions, credits, refunds or exemptions that you may have missed.',next:'debtPreTransfer'},
     debtPreTransfer:{stage:'Debt / Tax Script',title:'Debt / Tax Script',text:'I can connect you with a senior agent who can explain the program and check your eligibility. Would it be okay to place you on a brief hold while I transfer your call?',actions:[['Client agrees — Continue to hand off','debtHandoff','primary']]},
@@ -85,7 +99,7 @@ main{width:min(900px,calc(100% - 32px));margin:38px auto 56px}.intro{display:fle
   };
   const order=Object.keys(steps);let current='name';let history=[];let visits=[];
   const $=id=>document.getElementById(id);
-  function stageProgress(stage){const groups=['Opening & Verification','Disability Screening','Debt / Tax Script','Ticket to Work'];let idx=groups.indexOf(stage.split(' · ')[0]);return Math.max(1,idx+1)/groups.length*100;}
+  function stageProgress(stage){const groups=['Opening & Verification','Disability Screening','Debt / Tax Script','SLC Screening','Ticket to Work'];let idx=groups.indexOf(stage.split(' · ')[0]);return Math.max(1,idx+1)/groups.length*100;}
   function render(id){current=id;const s=steps[id];if(!s)return; $('scriptCard').classList.remove('hidden');$('doneCard').classList.add('hidden');$('pageTitle').textContent=s.title;$('stepChip').textContent=s.stage+' · Step '+(visits.length+1);$('stageName').textContent=s.stage;$('speaker').textContent=s.speaker||'AGENT';$('promptText').textContent=s.text;
     if(s.client){$('clientLine').classList.remove('hidden');$('clientText').textContent=s.client;}else{$('clientLine').classList.add('hidden');$('clientText').textContent='';}
     const actions=$('choices');actions.innerHTML='';$('actionLabel').textContent=s.actions?"Select the client\'s response":"Continue to the next part";
@@ -98,6 +112,20 @@ main{width:min(900px,calc(100% - 32px));margin:38px auto 56px}.intro{display:fle
   function back(){if(!history.length)return;const prev=history.pop();if(visits.length)visits.pop();render(prev);}
   function finish(label){$('scriptCard').classList.add('hidden');$('doneCard').classList.remove('hidden');$('doneTitle').textContent=label;$('doneText').textContent='';$('pageTitle').textContent=label;$('stepChip').textContent='Call flow complete';$('progressFill').style.width='100%';$('backButton').disabled=history.length===0;window.scrollTo({top:0,behavior:'smooth'});}
   function reset(){history=[];visits=[];render('name');}
+  const slcRedStates=['CA','IL','MN','WA'];
+  const stateNames=['AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'];
+  const stateSelect=$('stateSelect');
+  stateSelect.addEventListener('input',()=>{
+    const code=stateSelect.value.trim().toUpperCase().replace(/[^A-Z]/g,'').slice(0,2);
+    stateSelect.value=code;
+    const result=$('stateResult');
+    result.className='state-result';
+    if(!code){result.textContent='Type a state';return;}
+    if(code.length<2){result.textContent='Enter 2 letters';return;}
+    if(!stateNames.includes(code)){result.textContent='Invalid state';result.classList.add('bad');return;}
+    if(slcRedStates.includes(code)){result.textContent=code+' — SLC RED STATE';result.classList.add('bad');}
+    else{result.textContent=code+' — SLC AVAILABLE';result.classList.add('good');}
+  });
   $('backButton').addEventListener('click',back);$('resetCall').addEventListener('click',reset);$('doneReset').addEventListener('click',reset);render('name');
 })();
 </script>
